@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Barberia SaaS - Hero Section</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5043e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, rgba(80, 67, 229, 0.15) 0%, rgba(19, 17, 33, 0) 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<!-- Main Container (Mobile focused) -->
+<div class="relative flex min-h-screen w-full flex-col hero-gradient">
+<!-- TopAppBar -->
+<nav class="flex items-center justify-between px-6 py-6 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">content_cut</span>
+</div>
+<h2 class="text-white text-xl font-extrabold tracking-tight">Barberia <span class="text-primary">SaaS</span></h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors">Sign In</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="flex-1 flex flex-col justify-center px-6 py-12 @container">
+<div class="max-w-xl mx-auto w-full flex flex-col gap-10">
+<!-- Hero Visual (iOS Style Card) -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-indigo-400 rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+<div class="relative aspect-[4/3] w-full bg-slate-800 rounded-xl overflow-hidden border border-white/5 shadow-2xl">
+<img alt="Modern barbershop interior" class="w-full h-full object-cover opacity-80" data-alt="Sleek modern barbershop interior with leather chairs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFPoHSs3jZIJJCsI-V14Ghx_UyGkeIqHvIz9y6yA_h5Qxjio9v9XwZ_S9PyKmKdART6E6PV6JFxk4H8TwuC5o6wtWktaE41tNb0-OleDfZlSOTgd6Sp4iDBsPQNdSHPIxPsFcBJBpzwCoWngtUlvIdhoOpfYCEoWcXdsg5agtoQ1DB9D6fcJaAEK57g33yf8VhU4EdmFUV_kLyR5fKHFgzjTldq38KhHvpuJS8pIfzdoB9SIPkAgWNrE0wUFAu_iH4KDZsH5JIAc8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+<!-- Floating UI Elements -->
+<div class="absolute bottom-4 left-4 right-4 bg-white/10 backdrop-blur-md border border-white/10 rounded-lg p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+<div>
+<p class="text-xs text-slate-300 font-medium uppercase tracking-wider">Next Appointment</p>
+<p class="text-white font-bold">14:30 - Alex M.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/50">more_vert</span>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col gap-6 text-center">
+<div class="inline-flex items-center self-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
+                        Trusted by 500+ Shops
+                    </div>
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.03em] @[480px]:text-5xl">
+                        The Best Booking Platform for <span class="text-primary">Barbershops</span>
+</h1>
+<p class="text-slate-400 text-lg leading-relaxed max-w-md mx-auto">
+                        Manage your appointments, payments, and clients in one place. White-labeled for your brand.
+                    </p>
+</div>
+<!-- Call to Actions -->
+<div class="flex flex-col gap-4 w-full @[480px]:flex-row @[480px]:justify-center">
+<button class="flex h-14 w-full items-center justify-center rounded-xl bg-primary text-white text-lg font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all active:scale-95 @[480px]:w-48">
+                        Get Started
+                    </button>
+<button class="flex h-14 w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-800/50 text-white text-lg font-bold hover:bg-slate-800 transition-all active:scale-95 @[480px]:w-48">
+                        View Demo
+                    </button>
+</div>
+<!-- Stats Footer -->
+<div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/50">
+<div class="text-center">
+<p class="text-primary text-2xl font-black">500+</p>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-tighter">Shops</p>
+</div>
+<div class="text-center">
+<p class="text-white text-2xl font-black">1M+</p>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-tighter">Bookings</p>
+</div>
+<div class="text-center">
+<p class="text-white text-2xl font-black">4.9/5</p>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-tighter">Rating</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Links -->
+<footer class="p-8 text-center border-t border-slate-800/30">
+<div class="flex justify-center gap-6 mb-4">
+<a class="text-slate-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">public</span>
+</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">mail</span>
+</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">help</span>
+</a>
+</div>
+<p class="text-slate-600 text-xs font-medium uppercase tracking-widest">© 2023 Barberia SaaS Inc.</p>
+</footer>
+</div>
+</body></html>

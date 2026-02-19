@@ -42,19 +42,51 @@ export async function createBookingAndPay(formData: FormData) {
     if (!service) return { error: "Service not found" };
 
     // 3.5 Get Profile
-    const { data: profile } = await supabase
+    let { data: profile } = await supabase
         .from("profiles")
         .select("id")
         .eq("user_id", user.id)
         .eq("tenant_id", tenantId)
         .single();
 
-    if (!profile) return { error: "Profile not found. Please ensure you are signed up." };
+    if (!profile) {
+        // Auto-create profile for this tenant
+        const { data: newProfile, error: createError } = await supabase
+            .from("profiles")
+            .insert({
+                user_id: user.id,
+                tenant_id: tenantId,
+                role: "client",
+                full_name: user.email?.split("@")[0] || "Client",
+            })
+            .select("id")
+            .single();
+
+        if (createError || !newProfile) {
+            console.error("Failed to auto-create profile", createError);
+            return { error: "Failed to create user profile for this shop." };
+        }
+        profile = newProfile;
+    }
 
     // 4. Calculate End Time
     const startDateTime = parse(`${dateStr} ${timeStr}`, "yyyy-MM-dd HH:mm", new Date());
     const endDateTime = addMinutes(startDateTime, service.duration_min);
     const endTimeStr = endDateTime.toTimeString().slice(0, 5); // "10:30"
+
+    // 4.5 Check Availability
+    const { data: conflicts } = await supabase
+        .from("appointments")
+        .select("id")
+        .eq("tenant_id", tenantId)
+        .eq("date", dateStr)
+        .or("status.eq.confirmed,status.eq.pending_payment") // Check both confirmed and pending
+        .lt("start_time", endTimeStr)
+        .gt("end_time", timeStr);
+
+    if (conflicts && conflicts.length > 0) {
+        return { error: "Time slot is no longer available. Please choose another time." };
+    }
 
     // 5. Create Appointment (pending_payment)
     const { data: appointment, error: appError } = await supabase

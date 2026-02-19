@@ -32,7 +32,11 @@ export const getTenantBySubdomain = cache(async (subdomain: string): Promise<Ten
         .single();
 
     if (error) {
-        console.error("Error fetching tenant:", error);
+        if (error.code === 'PGRST116') {
+            // Not found
+            return null;
+        }
+        console.error("Error fetching tenant:", JSON.stringify(error, null, 2));
         return null;
     }
 

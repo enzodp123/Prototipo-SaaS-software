@@ -74,6 +74,22 @@ export async function authenticate(prevState: any, formData: FormData) {
             return { error: error.message };
         }
 
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (user) {
+            const { data: profile } = await supabase
+                .from("profiles")
+                .select("role")
+                .eq("user_id", user.id)
+                .eq("tenant_id", tenantId)
+                .single();
+
+            if (profile?.role === "admin" || profile?.role === "staff") {
+                revalidatePath("/admin");
+                redirect("/admin");
+            }
+        }
+
         revalidatePath("/", "layout");
         redirect("/");
     }

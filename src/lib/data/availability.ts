@@ -61,39 +61,32 @@ export const getAvailableSlots = cache(async (
 
     let current = start;
     while (isBefore(current, end)) {
-        // Check simple availability (start time)
-        // To be robust: Check if ANY minute from current to current+duration is fully booked
-        // Simplified: Check if start time has capacity
+        const slotStart = current;
+        const slotEnd = addMinutes(current, serviceDuration);
 
-        const timeStr = format(current, "HH:mm");
-
-        // Count active appointments overlapping this slot
-        // Actually, we must check if we can FIT the service.
-        // For this MVP step, let's just check start time avail.
+        // 1. Check if slot ends after closing time
+        if (isBefore(end, slotEnd)) {
+            // If service duration goes beyond closing time, this slot is invalid
+            current = addMinutes(current, slotSize);
+            continue;
+        }
 
         let overlapCount = 0;
         if (appointments) {
             appointments.forEach(app => {
-                // app.start_time is "10:00:00"
-                // current is Date
-                // We need to compare times. available if count < totalStaff
-
-                // Simplest overlap check: active at this moment?
-                // Or slot logic: Does this app consume this specific slot?
-                // If appointments are slot-based ... 
-
                 const appStart = parse(app.start_time, "HH:mm:ss", date);
                 const appEnd = parse(app.end_time, "HH:mm:ss", date);
 
-                // Check if app covers 'current'
-                if ((isBefore(appStart, current) || appStart.getTime() === current.getTime()) && isBefore(current, appEnd)) {
+                // Check for overlap: (StartA < EndB) and (EndA > StartB)
+                // slotStart < appEnd && slotEnd > appStart
+                if (isBefore(slotStart, appEnd) && isBefore(appStart, slotEnd)) {
                     overlapCount++;
                 }
             });
         }
 
         slots.push({
-            time: timeStr,
+            time: format(current, "HH:mm"),
             available: overlapCount < totalStaff
         });
 
